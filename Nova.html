@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Nova</title>
+<meta name="claude:search" content="Nova is a blue, futuristic AI assistant dashboard in the style of the JARVIS interface from Iron Man. Chat in English or Persian (Farsi) by typing or voice, get live answers with web search, show things to the camera, keep a task list with reminders, and see the clock and weather for any city.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Vazirmatn:wght@400;600&display=swap">
+<style>:root{--hf:"Orbitron";--tf:"Vazirmatn";--bg:#01060f;--c:#19c8ff;--c2:#7fe9ff;--t:#d6f4ff;--mute:#7aa9c0;--line:rgba(25,200,255,.5);--ok:#38f2a0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;color:var(--t);font-family:var(--tf),Vazirmatn,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% 30%,#0a3a7a 0,#041a3c 40%,var(--bg) 80%) fixed,var(--bg);padding:12px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(25,200,255,.04) 0 1px,transparent 1px 4px);pointer-events:none}
+.hud{position:relative;max-width:1280px;margin:auto;display:grid;gap:14px;grid-template-columns:290px 1fr 290px;direction:ltr}
+.col{display:grid;gap:14px;align-content:start;min-width:0}
+.p{position:relative;padding:14px 16px;background:linear-gradient(160deg,rgba(6,40,84,.75),rgba(2,14,34,.82));border:1px solid var(--line);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);box-shadow:inset 0 0 22px rgba(25,200,255,.14);min-width:0}
+.p::before,.p::after{content:"";position:absolute;width:16px;height:16px;background:linear-gradient(to bottom right,transparent calc(50% - .6px),var(--c) calc(50% - .6px),var(--c) calc(50% + .6px),transparent calc(50% + .6px))}
+.p::before{top:0;left:0}.p::after{bottom:0;right:0}
+.p h2{margin:0 0 10px;font:600 13px var(--hf),sans-serif;letter-spacing:2px;color:var(--c2)}
+.brand b{display:block;font:800 46px var(--hf),sans-serif;letter-spacing:10px;color:#fff;text-shadow:0 0 18px var(--c)}
+.brand span{display:block;font:600 13px var(--hf),sans-serif;letter-spacing:3px}
+.brand small{display:block;margin-top:6px;color:var(--mute);letter-spacing:3px;font:11px var(--hf),sans-serif}
+.ok{display:flex;align-items:center;gap:10px;color:var(--ok);font:700 18px var(--hf),sans-serif;margin-bottom:8px}
+.ok i{width:34px;height:34px;border:2px solid var(--ok);border-radius:50%;display:grid;place-items:center;font-style:normal;box-shadow:0 0 12px var(--ok)}
+.row2{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid rgba(25,200,255,.14)}
+.row2 b{font:600 13px var(--hf),sans-serif;color:var(--c2);direction:ltr}
+.bar{height:7px;background:rgba(255,255,255,.09);border-radius:4px;margin:10px 0 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--c2));box-shadow:0 0 8px var(--c);transition:width .6s}
+.qc{display:grid;gap:6px}.qc button{text-align:left;background:rgba(25,200,255,.07);border-color:rgba(25,200,255,.3)}
+button{background:rgba(25,200,255,.14);border:1px solid var(--c);color:var(--c2);border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer}
+button:hover{background:rgba(25,200,255,.3)}button:disabled{opacity:.4;cursor:default}
+input[type=text],input[type=time]{flex:1;min-width:0;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:10px;color:var(--t);padding:10px 12px;font:inherit;font-size:14px}
+input:focus{outline:0;box-shadow:0 0 10px var(--c)}input[type=time]{flex:none;width:104px;color-scheme:dark}
+.row{display:flex;gap:8px}
+.stage{text-align:center;min-width:0}
+.orb{position:relative;width:min(300px,78vw);height:min(300px,78vw);margin:4px auto 0;display:grid;place-items:center}
+.globe{position:absolute;inset:14%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 36% 28%,#5cc3ff 0,#115aa8 30%,#06234d 62%,#020b1c 100%);box-shadow:0 0 50px rgba(25,200,255,.6),inset -18px -14px 40px rgba(0,0,0,.7),inset 8px 6px 24px rgba(120,220,255,.35)}
+.globe::before{content:"";position:absolute;inset:0;opacity:.8;background:radial-gradient(circle,#ffd98a 0 1px,transparent 1.6px) 0 0/15px 19px,repeating-linear-gradient(90deg,rgba(127,233,255,.24) 0 1px,transparent 1px 26px),repeating-linear-gradient(0deg,rgba(127,233,255,.16) 0 1px,transparent 1px 24px);animation:rot 14s linear infinite}
+@keyframes rot{to{background-position:150px 0,260px 0,0 0}}
+@keyframes rot2{to{transform:rotate(360deg)}}
+.rg{position:absolute;border-radius:50%;border:2px solid transparent}
+.r1{inset:0;border-color:var(--c) transparent var(--c) transparent;animation:rot2 9s linear infinite;box-shadow:0 0 14px rgba(25,200,255,.5)}
+.r2{inset:6%;border:1px dashed rgba(127,233,255,.6);animation:rot2 24s linear infinite reverse}
+.r3{inset:-3%;border-color:rgba(25,200,255,.4) transparent;animation:rot2 16s linear infinite}
+.nv{position:relative;font:800 clamp(40px,11vw,60px) var(--hf),sans-serif;letter-spacing:8px;color:#e8fbff;text-shadow:0 0 12px var(--c),0 0 34px var(--c)}
+.base{position:relative;height:56px;margin:-20px auto 0;width:min(380px,92%)}
+.base i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--c);box-shadow:0 0 14px var(--c)}
+.base i:nth-child(1){width:100%;height:46px;opacity:.45}.base i:nth-child(2){width:72%;height:32px;opacity:.7}.base i:nth-child(3){width:44%;height:20px}
+.base i:nth-child(4){width:30%;height:12px;border:0;background:radial-gradient(var(--c2),transparent 70%)}
+.greet{font:600 15px var(--tf),Vazirmatn,sans-serif;margin:8px 0 10px}
+#cam{display:none;width:100%;max-height:200px;object-fit:cover;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:#000}
+.logbox{border:1px solid var(--line);background:rgba(1,10,24,.6);border-radius:14px;padding:8px}
+#log{height:230px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
+.m{max-width:88%;padding:8px 12px;border-radius:12px;line-height:1.7;white-space:pre-wrap;word-break:break-word;font-size:14px;text-align:start}
+.m.u{align-self:flex-end;background:rgba(25,200,255,.18);border:1px solid var(--line)}
+.m.b{align-self:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.dock{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 16px;border:1.5px solid var(--c);border-radius:46px;background:rgba(2,16,38,.88);box-shadow:0 0 22px rgba(25,200,255,.3),inset 0 0 16px rgba(25,200,255,.12)}
+.ln{display:flex;gap:8px;align-items:center}.ln:first-child{flex:1;min-width:0;width:100%}
+.dock input[type=text]{border:0;background:transparent;font-size:15px}.dock input:focus{box-shadow:none}
+.mic{width:64px;height:64px;border-radius:50%;padding:0;display:grid;place-items:center;border:2px solid var(--c2);box-shadow:0 0 18px var(--c);flex:none}
+.mic.on,#cb.on{background:var(--c);color:#021;box-shadow:0 0 22px var(--c)}
+.wave{display:flex;align-items:center;gap:3px;height:42px}
+.wave i{width:3px;height:var(--h,30%);min-height:3px;background:var(--c2);border-radius:2px;opacity:.75}
+.dock:has(#mic.on) .wave i{animation:wv .8s ease-in-out infinite alternate}
+@keyframes wv{from{height:10%}to{height:var(--h)}}
+#time{font:700 clamp(34px,9vw,48px) var(--hf),sans-serif;color:#fff;text-shadow:0 0 14px var(--c);letter-spacing:2px;text-align:center;font-variant-numeric:tabular-nums}
+#date{text-align:center;color:var(--c2);font-size:14px;margin-top:2px}
+ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;max-height:220px;overflow-y:auto}
+li{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(25,200,255,.25);border-radius:10px;font-size:14px}
+li.d .tx{text-decoration:line-through;color:var(--mute)}li .tx{flex:1;word-break:break-word}li small{color:var(--c2);direction:ltr}
+li button{padding:2px 9px;font-size:13px}li input{accent-color:var(--c);width:18px;height:18px}
+#wout{margin-top:10px;font-size:14px;line-height:1.8;white-space:pre-wrap;min-height:48px}
+#wsrc a{color:var(--c);font-size:12px;margin-left:8px}
+.note{color:var(--mute);font-size:12px;margin-top:6px}
+#banner{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:20;background:#031a36;border:1px solid var(--c);box-shadow:0 0 20px var(--c);border-radius:12px;padding:10px 16px;display:none;gap:12px;align-items:center;max-width:92vw}
+#lg{padding:9px 10px;font:600 12px var(--hf),sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.chips button{padding:4px 10px;font-size:12px;border-radius:14px}.chips button.on{background:var(--c);color:#021}
+label{display:block;font-size:12px;color:var(--mute)}
+.p>input[type=text],.p textarea,.p select{width:100%;margin:4px 0 10px;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:10px;color:var(--t);padding:8px 10px;font:inherit;font-size:13px}
+.p textarea{resize:vertical}select option{background:#031a36;color:#fff}
+@media(max-width:1000px){.hud{grid-template-columns:1fr}.col{display:contents}.o0{order:0}.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}.o7{order:7}.brand{text-align:center}.brand b{font-size:38px}}
+@media(max-width:560px){.dock{flex-direction:column;border-radius:26px;gap:8px}.wave i:nth-child(n+9){display:none}}
+</style>
+</head>
+<body>
+<div id="banner"><span id="bt"></span><button id="bx">OK</button></div>
+<div class="hud">
+ <div class="col">
+  <div class="brand o0"><b>NOVA</b><span>PERSONAL AI ASSISTANT</span><small>ALWAYS HERE. ALWAYS ON.</small></div>
+  <div class="p o5"><h2>SYSTEM STATUS</h2>
+   <div class="ok"><i>✓</i><span id="opr">OPERATIONAL</span></div>
+   <div class="row2"><span>Network</span><b id="st-net">…</b></div>
+   <div class="row2"><span>AI core</span><b id="st-ai">…</b></div>
+   <div class="row2"><span>Device memory</span><b id="st-mem">…</b></div>
+   <div class="row2"><span>Battery</span><b id="st-bat">…</b></div>
+   <div class="bar"><i id="bar-bat"></i></div>
+   <div class="row2" style="margin-top:8px"><span>Tasks done</span><b id="st-task">0/0</b></div>
+   <div class="bar"><i id="bar-task"></i></div>
+  </div>
+  <div class="p o6"><h2>QUICK COMMANDS</h2><div class="qc">
+   <button data-q="What are today’s top news headlines?">📰 News today</button>
+   <button data-q="What are today’s exchange rates and gold price?">💵 Markets and prices</button>
+   <button data-q="What are today’s major sports results?">⚽ Sports results</button>
+   <button data-q="Tell me a funny joke.">🎲 Tell a joke</button>
+   <button data-q="Give me a good idea for my day.">💡 Idea for today</button>
+   <button data-q="Based on my interests, suggest something interesting for me today: news, a video, an article or an activity.">✨ For my interests</button>
+  </div></div>
+  <div class="p o7"><h2>YOU &amp; STYLE</h2>
+   <label>Your name</label><input type="text" id="pf-name" dir="auto" placeholder="e.g. Sara" autocomplete="off">
+   <label>Your city</label><input type="text" id="pf-city" dir="auto" placeholder="e.g. Paris" autocomplete="off">
+   <label>About you (optional)</label><textarea id="pf-note" rows="3" dir="auto" placeholder="Job, interests, how you like answers..."></textarea>
+   <label>Your interests</label><div class="chips" id="chips"></div><input type="text" id="pf-int" dir="auto" placeholder="Other interests, separated by commas" autocomplete="off">
+   <label>Display font (titles, clock)</label><select id="pf-hf"></select>
+   <label>Text font (chat)</label><select id="pf-tf"></select>
+   <div class="note">Saved only in this browser. It is sent to the AI with your questions, so do not enter passwords, ID numbers or card numbers.</div>
+  </div>
+ </div>
+
+ <div class="stage o1">
+  <div class="orb"><div class="rg r3"></div><div class="rg r1"></div><div class="rg r2"></div><div class="globe"></div><div class="nv">NOVA</div></div>
+  <div class="base"><i></i><i></i><i></i><i></i></div>
+  <div class="greet" id="greet" dir="auto"></div>
+  <video id="cam" autoplay playsinline muted></video>
+  <div class="logbox"><div id="log"></div></div>
+  <div class="dock">
+   <div class="ln"><input type="text" id="q" dir="auto" placeholder="Talk to NOVA..." autocomplete="off"><button id="send">Send</button></div>
+   <div class="ln"><button id="flip" title="Switch camera" style="display:none">🔄</button><button id="cb" title="Camera">📷</button><button id="sp" title="Voice replies on/off">🔊</button><button id="lg" title="Voice input language">EN</button><div class="wave"></div><button id="mic" class="mic" title="Speak"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><div class="wave"></div></div>
+  </div>
+ </div>
+
+ <div class="col">
+  <div class="p o2"><div id="time">--:--:--</div><div id="date"></div></div>
+  <div class="p o3"><h2>WEATHER</h2>
+   <div class="row"><input type="text" id="city" dir="auto" placeholder="City, e.g. Paris" autocomplete="off"><button id="wb">Get</button></div>
+   <div id="wout" dir="auto"></div><div id="wsrc"></div></div>
+  <div class="p o4"><h2>TASKS</h2>
+   <div class="row"><input type="text" id="tt" dir="auto" placeholder="New task..." autocomplete="off"><input type="time" id="tm" title="Reminder time"><button id="add">+</button></div>
+   <ul id="tl"></ul>
+   <div class="note">Reminders only work while this page is open.</div></div>
+ </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const pad=n=>String(n).padStart(2,'0');
+
+/* ساعت */
+let tasks=store.get('jv-tasks',[]);
+function tick(){
+  const d=new Date();
+  $('#time').textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+  $('#date').textContent=d.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const hm=pad(d.getHours())+':'+pad(d.getMinutes());
+  let hit=false;
+  tasks.forEach(t=>{if(t.time===hm&&!t.done&&!t.notified){t.notified=true;hit=true;showBanner('Reminder: '+t.text)}});
+  if(hit)saveTasks();
+}
+function showBanner(t){$('#bt').textContent=t;$('#banner').style.display='flex'}
+$('#bx').onclick=()=>{$('#banner').style.display='none'};
+setInterval(tick,1000);tick();
+
+/* کارها */
+function saveTasks(){store.set('jv-tasks',tasks)}
+function renderTasks(){
+  const ul=$('#tl');ul.textContent='';
+  if(!tasks.length){const li=document.createElement('li');li.textContent='No tasks yet 👌';ul.append(li);return}
+  tasks.forEach(t=>{
+    const li=document.createElement('li');if(t.done)li.className='d';
+    const cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;
+    cb.onchange=()=>{t.done=cb.checked;saveTasks();renderTasks()};
+    const sp=document.createElement('span');sp.className='tx';sp.dir='auto';sp.textContent=t.text;
+    li.append(cb,sp);
+    if(t.time){const s=document.createElement('small');s.textContent=t.time;li.append(s)}
+    const x=document.createElement('button');x.textContent='×';
+    x.onclick=()=>{tasks=tasks.filter(o=>o!==t);saveTasks();renderTasks()};
+    li.append(x);ul.append(li);
+  });
+}
+function addTask(){
+  const text=$('#tt').value.trim();if(!text)return;
+  tasks.unshift({text,time:$('#tm').value||'',done:false,notified:false});
+  $('#tt').value='';$('#tm').value='';saveTasks();renderTasks();
+}
+$('#add').onclick=addTask;
+$('#tt').onkeydown=e=>{if(e.key==='Enter')addTask()};
+renderTasks();
+
+/* هوش مصنوعی */
+let sample=null,history=[],busy=false,spk=false,wsOK=null;
+function msg(cls,text){
+  const d=document.createElement('div');d.className='m '+cls;d.dir='auto';d.textContent=text;
+  $('#log').append(d);$('#log').scrollTop=1e9;return d;
+}
+msg('b','Hi! I’m Nova. Ask me anything in English or Persian: everyday questions, coding, planning, live news and prices.\nسلام! به فارسی هم می‌تونی باهام حرف بزنی.');
+(async()=>{
+  try{sample=await window.claude?.use('sample')}catch(e){sample=null}
+  if(!sample)msg('b','The AI connection is not available right now, but the clock and task list still work.');
+})();
+function sys(){
+  const d=new Date();
+  return 'You are Nova, a smart, polite and concise AI assistant. You understand both Persian (Farsi) and English. Always reply in the language the user wrote in; if the message mixes languages, use the main one. Keep answers short and useful, and give complete code when asked for code. For news, prices, sports results or any current information, use web search and mention the source. It is now '+d.toLocaleString('en-US')+'.'+(window.profileText&&window.profileText()?' About the user (use it only when relevant and never put these personal details in web search queries): '+window.profileText()+'.':'');
+}
+async function send(){
+  const voice=spk;spk=false;
+  const t=$('#q').value.trim();if(!t||busy)return;
+  if(!sample){msg('b','The AI connection is not available.');return}
+  $('#q').value='';msg('u',t);history.push({role:'user',content:t});
+  const msgs=history.slice(-11).map(m=>({role:m.role,content:m.content}));
+  msgs[0].content=sys()+'\n\n'+msgs[0].content;
+  if(wsOK===null){try{wsOK=!!(await sample.limits()).webSearch}catch(e){wsOK=false}}
+  let pics;
+  if(camOn&&SEE.test(t)){
+    let ok=false;try{ok=!!(await sample.limits()).images}catch(e){}
+    const b=ok?await snap():null;
+    if(b){pics=[b];msgs[msgs.length-1].content+='\n\n(A snapshot from the user camera is attached; answer based on it.)'}
+    else msg('b','Could not capture a camera image, answering from text only.');
+  }
+  const el=msg('b','…');busy=true;$('#send').disabled=true;
+  try{
+    const r=await sample(msgs,{cache:false,modelTier:'default',webSearch:wsOK,...(pics?{images:pics}:{}),onText:({text})=>{el.textContent=text;$('#log').scrollTop=1e9}});
+    el.textContent=r.text;history.push({role:'assistant',content:r.text});if(voice||spOn)speak(r.text);
+    (r.sources||[]).slice(0,3).forEach(s=>{if(/^https?:\/\//.test(s.url)){const a=document.createElement('a');a.href=s.url;a.target='_blank';a.rel='noopener';a.textContent=' ['+(s.title||'source').slice(0,28)+']';a.style.cssText='color:var(--c);font-size:12px';el.append(a)}});
+  }catch(e){
+    history.pop();
+    el.textContent=e&&e.code==='rate_limited'?'Please wait a moment and try again.':'Something went wrong, please send it again.';
+  }
+  busy=false;$('#send').disabled=false;$('#q').focus();
+}
+$('#send').onclick=()=>send();
+$('#q').onkeydown=e=>{if(e.key==='Enter')send()};
+
+/* صدا */
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[*#`_]/g,''));const L=/[\u0600-\u06FF]/.test(t)?'fa':'en';u.lang=L==='fa'?'fa-IR':'en-US';const fv=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(L));if(fv)u.voice=fv;speechSynthesis.speak(u)}catch(e){}}
+let spOn=store.get('nv-sp',true),fb=null,micLang=store.get('nv-lang','en');
+const lgb=$('#lg');lgb.textContent=micLang.toUpperCase();lgb.onclick=()=>{micLang=micLang==='en'?'fa':'en';store.set('nv-lang',micLang);lgb.textContent=micLang.toUpperCase()};
+const spb=$('#sp');spb.textContent=spOn?'🔊':'🔇';
+spb.onclick=()=>{spOn=!spOn;store.set('nv-sp',spOn);spb.textContent=spOn?'🔊':'🔇';if(!spOn){try{speechSynthesis.cancel()}catch(e){}}};
+function browserMic(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){msg('b','The microphone is not available in this browser. Try Chrome, or type instead.');return}
+  try{speechSynthesis.cancel()}catch(e){}
+  if(fb){try{fb.stop()}catch(e){}return}
+  fb=new SR();fb.lang=micLang==='fa'?'fa-IR':'en-US';
+  fb.onstart=()=>mic.classList.add('on');
+  fb.onresult=e=>{$('#q').value=e.results[0][0].transcript;spk=true;send()};
+  fb.onerror=()=>msg('b','Could not open the microphone. Please allow microphone access.');
+  fb.onend=()=>{mic.classList.remove('on');fb=null};
+  fb.start();
+}
+let dict=null,vm=false,got='';
+const mic=$('#mic');
+(async()=>{
+  try{dict=await window.claude?.use('dictation')}catch(e){dict=null}
+  if(!dict)return;
+  mic.style.display='';
+  dict.onPartial(({text})=>{$('#q').value=got+text});
+  dict.onFinal(({text})=>{got+=text+' ';$('#q').value=got});
+  dict.onState(({state,reason})=>{
+    if(state==='idle'&&reason==='unavailable')msg('b','Voice input is not available for this language here. Try the other language or type.');
+    mic.classList.toggle('on',state==='listening');
+    if(state==='idle'&&vm){vm=false;if($('#q').value.trim()){got='';spk=true;send()}}
+  });
+})();
+mic.onclick=async()=>{
+  if(!dict){browserMic();return}
+  try{speechSynthesis.cancel()}catch(e){}
+  if(mic.classList.contains('on')){try{await dict.stop()}catch(e){}return}
+  got='';$('#q').value='';vm=true;
+  try{await dict.start({language:micLang})}catch(e){vm=false}
+};
+
+/* آب‌وهوا */
+$('#city').value=store.get('jv-city','');
+async function weather(){
+  const c=$('#city').value.trim();if(!c)return;
+  store.set('jv-city',c);
+  if(!sample){$('#wout').textContent='The AI connection is not available.';return}
+  $('#wout').textContent='Getting the weather...';$('#wsrc').textContent='';$('#wb').disabled=true;
+  let ws=false;try{ws=!!(await sample.limits()).webSearch}catch(e){}
+  try{
+    const r=await sample('Give the current weather and the forecast for today and tomorrow for "'+c+'" in at most 3 short sentences (temperature in Celsius). Reply in English unless the city name was written in Persian.',{cache:false,webSearch:ws,onText:({text})=>{$('#wout').textContent=text}});
+    $('#wout').textContent=r.text;
+    (r.sources||[]).slice(0,3).forEach(s=>{if(/^https?:\/\//.test(s.url)){const a=document.createElement('a');a.href=s.url;a.target='_blank';a.rel='noopener';a.textContent=s.title||'source';$('#wsrc').append(a)}});
+  }catch(e){$('#wout').textContent='Could not get the data, please try again.'}
+  $('#wb').disabled=false;
+}
+$('#wb').onclick=weather;
+
+/* camera */
+const SEE=/ببین|نگاه|دوربین|این چیه|چیه این|چی می.?بینی|look|see|camera|show me/i;
+let camOn=false,stream=null,facing='environment';
+const cam=$('#cam');
+async function camStart(){
+  try{
+    if(stream)stream.getTracks().forEach(t=>t.stop());
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});
+    cam.srcObject=stream;cam.style.display='block';camOn=true;
+    $('#cb').classList.add('on');$('#flip').style.display='';
+  }catch(e){
+    camStop();
+    msg('b','Could not connect to the camera. Please allow camera access; if it still fails, the browser does not allow camera use on this page.');
+  }
+}
+function camStop(){
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  stream=null;cam.srcObject=null;cam.style.display='none';camOn=false;
+  $('#cb').classList.remove('on');$('#flip').style.display='none';
+}
+$('#cb').onclick=()=>camOn?camStop():camStart();
+$('#flip').onclick=()=>{facing=facing==='environment'?'user':'environment';camStart()};
+function snap(){
+  return new Promise(res=>{
+    try{
+      const w=cam.videoWidth,h=cam.videoHeight;
+      if(!w){res(null);return}
+      const k=Math.min(1,1024/w),c=document.createElement('canvas');
+      c.width=Math.round(w*k);c.height=Math.round(h*k);
+      c.getContext('2d').drawImage(cam,0,0,c.width,c.height);
+      c.toBlob(b=>res(b),'image/jpeg',.8);
+    }catch(e){res(null)}
+  });
+}
+$('#city').onkeydown=e=>{if(e.key==='Enter')weather()};
+</script>
+<script>(function(){
+  const $=s=>document.querySelector(s);
+  const h=new Date().getHours();
+  $('#greet').textContent=(h<5?'Good night':h<12?'Good morning':h<17?'Good afternoon':h<20?'Good evening':'Good night')+'! NOVA is online. How may I assist you?';
+  document.querySelectorAll('.wave').forEach(w=>{for(let i=0;i<14;i++){const b=document.createElement('i');b.style.setProperty('--h',(18+Math.random()*82)+'%');b.style.animationDelay=(-Math.random()*1.2)+'s';w.append(b)}});
+  document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('#q').value=b.dataset.q;send()});
+  const net=()=>{const o=navigator.onLine;$('#st-net').textContent=o?'CONNECTED':'OFFLINE';$('#opr').textContent=o?'OPERATIONAL':'OFFLINE'};
+  addEventListener('online',net);addEventListener('offline',net);net();
+  $('#st-mem').textContent=navigator.deviceMemory?navigator.deviceMemory+'+ GB':'—';
+  if(navigator.getBattery){navigator.getBattery().then(b=>{const u=()=>{const p=Math.round(b.level*100);$('#st-bat').textContent=p+'%'+(b.charging?' ⚡':'');$('#bar-bat').style.width=p+'%'};u();b.onlevelchange=b.onchargingchange=u}).catch(()=>{$('#st-bat').textContent='—'})}else{$('#st-bat').textContent='—'}
+  setInterval(()=>{
+    const d=tasks.filter(t=>t.done).length,p=tasks.length?Math.round(d/tasks.length*100):0;
+    $('#st-task').textContent=d+'/'+tasks.length;$('#bar-task').style.width=p+'%';
+    $('#st-ai').textContent=sample?'ONLINE':'—';
+  },1000);
+})();
+</script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const HF={'Orbitron':'Orbitron:wght@500;700;800','Rajdhani':'Rajdhani:wght@500;700','Exo 2':'Exo+2:wght@400;600;800','Oxanium':'Oxanium:wght@400;600;800','Audiowide':'Audiowide','Michroma':'Michroma','Syncopate':'Syncopate:wght@400;700','Share Tech Mono':'Share+Tech+Mono'};
+  const TF={'Vazirmatn':null,'Inter':'Inter:wght@400;600','Roboto':'Roboto:wght@400;500;700','Space Grotesk':'Space+Grotesk:wght@400;600','IBM Plex Sans':'IBM+Plex+Sans:wght@400;600','Exo 2':'Exo+2:wght@400;600;800','Rajdhani':'Rajdhani:wght@500;700','Share Tech Mono':'Share+Tech+Mono'};
+  function load(spec){if(!spec||document.querySelector('link[data-f="'+spec+'"]'))return;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+spec+'&display=swap';l.dataset.f=spec;document.head.append(l)}
+  function fill(sel,map,saved){for(const n in map){const o=document.createElement('option');o.value=n;o.textContent=n;sel.append(o)}sel.value=saved in map?saved:Object.keys(map)[0]}
+  const hf=$('#pf-hf'),tf=$('#pf-tf');
+  fill(hf,HF,store.get('nv-hf','Orbitron'));fill(tf,TF,store.get('nv-tf','Vazirmatn'));
+  function fonts(){load(HF[hf.value]);load(TF[tf.value]);const r=document.documentElement.style;r.setProperty('--hf','"'+hf.value+'"');r.setProperty('--tf','"'+tf.value+'"')}
+  hf.onchange=tf.onchange=()=>{store.set('nv-hf',hf.value);store.set('nv-tf',tf.value);fonts()};
+  fonts();
+  const P=store.get('nv-pf',{}),f={name:$('#pf-name'),city:$('#pf-city'),note:$('#pf-note')};
+  for(const k in f){f[k].value=P[k]||'';f[k].oninput=()=>{P[k]=f[k].value;store.set('nv-pf',P)}}
+  const LIST=['Technology','Football','Movies','Music','Cooking','Travel','Gaming','Books','Fitness','Cars','Art','Science','Business','Photography'];
+  P.ints=P.ints||[];
+  LIST.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.className=P.ints.includes(n)?'on':'';b.onclick=()=>{const i=P.ints.indexOf(n);if(i<0)P.ints.push(n);else P.ints.splice(i,1);b.classList.toggle('on',i<0);store.set('nv-pf',P)};$('#chips').append(b)});
+  const pi=$('#pf-int');pi.value=P.int||'';pi.oninput=()=>{P.int=pi.value;store.set('nv-pf',P)};
+  window.profileText=()=>{const a=[];if(P.name)a.push('Name: '+P.name);if(P.city)a.push('City: '+P.city);if(P.note)a.push('About them: '+P.note);const ints=[...(P.ints||[]),...(P.int?[P.int]:[])];if(ints.length)a.push('Interests: '+ints.join(', '));return a.join('. ')};
+  if(P.city&&!$('#city').value)$('#city').value=P.city;
+  if(P.name){const g=$('#greet');g.textContent=g.textContent.replace('!',', '+P.name+'!')}
+})();
+</script>
+</body>
+</html>
